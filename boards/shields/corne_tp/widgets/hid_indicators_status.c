@@ -8,6 +8,7 @@
 #include <lvgl.h>
 #include <string.h>
 #include <dt-bindings/zmk/modifiers.h>
+
 #include "hid_indicators_status.h"
 
 #include <zephyr/logging/log.h>

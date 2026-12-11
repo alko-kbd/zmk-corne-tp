@@ -17,34 +17,38 @@ LOG_MODULE_REGISTER(status_screen, CONFIG_ZMK_LOG_LEVEL);
 
 static lv_obj_t *screen;
 
-// Standard ZMK widgets
-//
-#ifdef CONFIG_ZMK_WIDGET_OUTPUT_STATUS
-#include <zmk/display/widgets/output_status.h>
-static struct zmk_widget_output_status output_widget;
-#endif
-#ifdef CONFIG_ZMK_WIDGET_BATTERY_STATUS
+#if IS_ENABLED(CONFIG_ZMK_WIDGET_BATTERY_STATUS)
 #include <zmk/display/widgets/battery_status.h>
 static struct zmk_widget_battery_status battery_widget;
 #endif
+
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+
+#if IS_ENABLED(CONFIG_ZMK_WIDGET_OUTPUT_STATUS)
+#include <zmk/display/widgets/output_status.h>
+static struct zmk_widget_output_status output_widget;
+#endif
+
+#if IS_ENABLED(CONFIG_WIDGET_PERIPHERAL_STATUS)
+#include "widgets/peripheral_status.h"
+static struct widget_peripheral_status peripheral_widget;
+#endif
+
 #if IS_ENABLED(CONFIG_ZMK_WIDGET_LAYER_STATUS)
 #include <zmk/display/widgets/layer_status.h>
 static struct zmk_widget_layer_status layer_widget;
 #endif
 
-// Custom widgets
-//
-#if defined(CONFIG_ZMK_HID_INDICATORS) && defined(CONFIG_WIDGET_HID_INDICATORS_STATUS)
-#include "widgets/hid_indicators_status.h"
-static struct widget_hid_indicators_status indicators_widget;
-#endif
-#if defined(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) && defined(CONFIG_WIDGET_PERIPHERAL_STATUS)
-#include "widgets/peripheral_status.h"
-static struct widget_peripheral_status peripheral_widget;
-#endif
 #if IS_ENABLED(CONFIG_WIDGET_LAYER_STATUS)
 #include "widgets/layer_status.h"
 static struct widget_layer_status layer_widget;
+#endif
+
+#if IS_ENABLED(CONFIG_ZMK_HID_INDICATORS) && IS_ENABLED(CONFIG_WIDGET_HID_INDICATORS_STATUS)
+#include "widgets/hid_indicators_status.h"
+static struct widget_hid_indicators_status indicators_widget;
+#endif
+
 #endif
 
 // Screen edge offsets
@@ -80,13 +84,7 @@ lv_obj_t *zmk_display_status_screen(void) {
         LV_FLEX_ALIGN_START          // multi-row wrap
     );
 
-#if IS_ENABLED(CONFIG_ZMK_WIDGET_OUTPUT_STATUS)
-    zmk_widget_output_status_init(&output_widget, top);
-    lv_obj_t *output_obj = zmk_widget_output_status_obj(&output_widget);
-//    lv_obj_align(output_obj, LV_ALIGN_TOP_LEFT, EDGE_OFFSET_X, EDGE_OFFSET_Y);
-    lv_obj_set_style_text_font(output_obj, FONT_SMALL, LV_PART_MAIN);
-#endif
-
+  
 #if IS_ENABLED(CONFIG_ZMK_WIDGET_BATTERY_STATUS)
     zmk_widget_battery_status_init(&battery_widget, top);
     lv_obj_t *battery_obj = zmk_widget_battery_status_obj(&battery_widget);
@@ -94,7 +92,16 @@ lv_obj_t *zmk_display_status_screen(void) {
     lv_obj_set_style_text_font(battery_obj, FONT_SMALL, LV_PART_MAIN);
 #endif
 
-#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) && IS_ENABLED(CONFIG_WIDGET_PERIPHERAL_STATUS)
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+
+#if IS_ENABLED(CONFIG_ZMK_WIDGET_OUTPUT_STATUS)
+    zmk_widget_output_status_init(&output_widget, top);
+    lv_obj_t *output_obj = zmk_widget_output_status_obj(&output_widget);
+//    lv_obj_align(output_obj, LV_ALIGN_TOP_LEFT, EDGE_OFFSET_X, EDGE_OFFSET_Y);
+    lv_obj_set_style_text_font(output_obj, FONT_SMALL, LV_PART_MAIN);
+#endif
+
+#if IS_ENABLED(CONFIG_WIDGET_PERIPHERAL_STATUS)
     widget_peripheral_status_init(&peripheral_widget, top);
     lv_obj_t *peripheral_obj = widget_peripheral_status_obj(&peripheral_widget);
 //    lv_obj_align(peripheral_obj, LV_ALIGN_BOTTOM_MID, 0, -EDGE_OFFSET_Y);
@@ -113,10 +120,12 @@ lv_obj_t *zmk_display_status_screen(void) {
     lv_obj_set_style_text_font(layer_obj, FONT_MEDIUM, LV_PART_MAIN);
 #endif
 
-#if IS_ENABLED(CONFIG_ZMK_HID_INDICATORS) && IS_ENABLED(CONFIG_WIDGET_HID_INDICATORS_STATUS)
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) && IS_ENABLED(CONFIG_ZMK_HID_INDICATORS) && IS_ENABLED(CONFIG_WIDGET_HID_INDICATORS_STATUS)
     widget_hid_indicators_status_init(&indicators_widget, screen, FONT_SMALL);
     lv_obj_t *indicators_obj = widget_hid_indicators_status_obj(&indicators_widget);
     lv_obj_align(indicators_obj, LV_ALIGN_BOTTOM_MID, 0, -EDGE_OFFSET_Y);
+#endif
+
 #endif
 
     return screen;

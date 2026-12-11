@@ -11,6 +11,5 @@ struct widget_hid_indicators_status {
     lv_obj_t *labels[HID_INDICATORS_COUNT];
 };
 
-int widget_hid_indicators_status_init(struct widget_hid_indicators_status *widget, 
-    lv_obj_t *parent, const lv_font_t *font);
+int widget_hid_indicators_status_init(struct widget_hid_indicators_status *widget, lv_obj_t *parent, const lv_font_t *font);
 lv_obj_t *widget_hid_indicators_status_obj(struct widget_hid_indicators_status *widget);

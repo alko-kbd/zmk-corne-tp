@@ -9,13 +9,37 @@
 # So, you need to define that the central side is the one to which the
 # pointing device is connected to.
 
+### Options that should be enabled on both sides ###########################
+#
+if SHIELD_CORNE_TP_LEFT || SHIELD_CORNE_TP_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_BATTERY_REPORT_INTERVAL
+    default 60
+
+if ZMK_DISPLAY
+
+config LVGL
+    default y
+
+config I2C
+    default y
+
+config SSD1306
+    default y
+
+endif # ZMK_DISPLAY
+
+endif # Both
+
+### Central half ##########################################################
+#
 if SHIELD_CORNE_TP_LEFT
 
 config ZMK_KEYBOARD_NAME
     default "Corne TP"
-
-config ZMK_USB
-    default y
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
@@ -29,34 +53,22 @@ config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
 config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
     default y
 
-config ZMK_BATTERY_REPORT_INTERVAL
-    default 60
-
-config WIDGET_PERIPHERAL_STATUS
-	default y
-
-endif
-
-# Options that should be enabled on both sides
-if SHIELD_CORNE_TP_LEFT || SHIELD_CORNE_TP_RIGHT
-
-config ZMK_SPLIT
+config ZMK_USB
     default y
 
-if ZMK_DISPLAY
-
-config I2C
-    default y
-
-config SSD1306
+config ZMK_HID_INDICATORS
     default y
 
 config WIDGET_HID_INDICATORS_STATUS
     default y
 
+config ZMK_WIDGET_OUTPUT_STATUS
+    default y
+
+config WIDGET_PERIPHERAL_STATUS
+	default y
+
 config WIDGET_LAYER_STATUS
     default y
 
-endif # ZMK_DISPLAY
-
-endif
+endif # Central

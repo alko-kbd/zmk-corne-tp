@@ -1,10 +1,8 @@
 #include <zephyr/kernel.h>
 #include <zmk/display.h>
-#include <zmk/display/widgets/layer_status.h>
-#include <zmk/events/layer_state_changed.h>
-#include <zmk/event_manager.h>
-#include <zmk/endpoints.h>
 #include <zmk/keymap.h>
+#include <zmk/events/layer_state_changed.h>
+#include <lvgl.h>
 
 #include "layer_status.h"
 

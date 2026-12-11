@@ -11,7 +11,7 @@ Web Site: [cornedeon.ru](https://cornedeon.ru)
 ## Features
 - Handwired
 - 3D-printed case
-- Integrated TrackPoint
+- Integrated Tracdd      kPoint
 - 1.3" OLED display
 - Custom status screen
 - Big battery 550 mA*h
