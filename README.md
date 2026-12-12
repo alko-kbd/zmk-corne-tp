@@ -6,19 +6,21 @@ Keyboard Maintainer: [alko](https://github.com/alko-kbd/) [alko@cornedeon.ru](ma
 
 Web Site: [cornedeon.ru](https://cornedeon.ru)
 
-![Corne TP](./img/keymap_tp_settings.png)
+![Corne TP](./img/corne_tp.jpg)
 
 ## Features
+
 - Handwired
 - 3D-printed case
-- Integrated Tracdd      kPoint
+- Integrated Tracdd kPoint
 - 1.3" OLED display
 - Custom status screen
-- Big battery 550 mA*h
+- Big battery 550 mA\*h
 
 ## Build
+
 1. With github actions.
 2. With local toolchain, see [ZMK docs](https://zmk.dev/docs/development/local-toolchain/setup).
-    git clone https://github.com/alko-kbd/zmk-corne-tp.git
-    ./build.sh left
-    ./build.sh right
+   git clone https://github.com/alko-kbd/zmk-corne-tp.git
+   ./build.sh left
+   ./build.sh right
