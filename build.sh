@@ -21,7 +21,6 @@ fi
 
 SHIELD="${KEYBOARD}_$1"
 BUILD_SHIELD="${SHIELD}"
-#BUILD_SHIELD="${SHIELD} nice_oled"
 #SNIPPETS=""
 #SNIPPETS="-S zmk-usb-logging"
 
