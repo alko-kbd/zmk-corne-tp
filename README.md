@@ -22,5 +22,5 @@ Web Site: [cornedeon.ru](https://cornedeon.ru/Cornedeon-Pointer.html)
 1. With github actions.
 2. With local toolchain, see [ZMK docs](https://zmk.dev/docs/development/local-toolchain/setup).\
    git clone https://github.com/alko-kbd/zmk-corne-tp.git\
-   ./build.sh left\
-   ./build.sh right\
+   ./build.sh left \
+   ./build.sh right \
