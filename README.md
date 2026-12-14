@@ -4,7 +4,7 @@ Based on [Example ZMK Config](https://github.com/infused-kim/kb_zmk_ps2_mouse_tr
 
 Keyboard Maintainer: [alko](https://github.com/alko-kbd/) [alko@cornedeon.ru](mailto:alko@cornedeon.ru)
 
-Web Site: [cornedeon.ru](https://cornedeon.ru)
+Web Site: [cornedeon.ru](https://cornedeon.ru/Cornedeon-Pointer.html)
 
 ![Corne TP](./img/corne_tp.jpg)
 
